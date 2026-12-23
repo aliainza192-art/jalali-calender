@@ -30,6 +30,8 @@ jobs:
         run: npx cap add android
       - name: Sync app into Android
         run: npx cap sync android
+      - name: Install native transparent calendar widget
+        run: node scripts/install-native-widget.mjs
       - name: Build debug APK
         working-directory: android
         run: chmod +x gradlew && ./gradlew assembleDebug
