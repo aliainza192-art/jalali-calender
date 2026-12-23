@@ -307,6 +307,7 @@ export default function App() {
           <WidgetStudioView
             config={widgetConfig}
             onChangeConfig={setWidgetConfig}
+            onResetConfig={() => setWidgetConfig(DEFAULT_WIDGET)}
             hijriOffset={appearance.hijriOffset}
           />
         )}
@@ -366,6 +367,7 @@ export default function App() {
         onImportNotes={handleImportNotes}
         onClose={() => setAppearanceOpen(false)}
         onOpenCritique={() => setCritiqueOpen(true)}
+        onReset={() => setAppearance(DEFAULT_APPEARANCE)}
       />
 
       <CritiqueModal open={critiqueOpen} onClose={() => setCritiqueOpen(false)} />
