@@ -1,0 +1,167 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    --app-surface-opacity: 0.24;
+    --app-blur: 20px;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    direction: rtl;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    overflow-x: clip;
+    background-color: #0d1b26;
+    color: #f8fafc;
+  }
+
+  html:not(.dark) body {
+    background-color: #e9eff0;
+    color: #0f172a;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font-family: inherit;
+  }
+}
+
+.font-mono-code {
+  font-family: var(--font-mono);
+  direction: ltr;
+  text-align: left;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Crisp glass surface helper respecting live opacity/blur CSS variables */
+.glass-panel {
+  background-color: rgba(11, 22, 34, var(--app-surface-opacity));
+  backdrop-filter: blur(var(--app-blur)) saturate(140%);
+  -webkit-backdrop-filter: blur(var(--app-blur)) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+html:not(.dark) .glass-panel {
+  background-color: rgba(255, 255, 255, var(--app-surface-opacity));
+  backdrop-filter: blur(var(--app-blur)) saturate(135%);
+  -webkit-backdrop-filter: blur(var(--app-blur)) saturate(135%);
+  border: 1px solid rgba(15, 23, 42, 0.11);
+}
+
+.glass-subtle {
+  background-color: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+}
+
+html:not(.dark) .glass-subtle {
+  background-color: rgba(15, 23, 42, 0.045);
+  border: 1px solid rgba(15, 23, 42, 0.09);
+}
+
+.glass-modal {
+  background-color: rgba(11, 22, 34, 0.88);
+  backdrop-filter: blur(28px) saturate(145%);
+  -webkit-backdrop-filter: blur(28px) saturate(145%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #f8fafc;
+}
+
+html:not(.dark) .glass-modal {
+  background-color: rgba(248, 251, 252, 0.92);
+  backdrop-filter: blur(28px) saturate(140%);
+  -webkit-backdrop-filter: blur(28px) saturate(140%);
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  color: #0f172a;
+}
+
+/* Custom slim range input matching glass theme */
+input[type="range"].glass-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  outline: none;
+  cursor: pointer;
+}
+
+html:not(.dark) input[type="range"].glass-slider {
+  background: rgba(15, 23, 42, 0.16);
+}
+
+input[type="range"].glass-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: #2dd4bf;
+  border: 2px solid #f8fafc;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].glass-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+}
+
+input[type="range"].glass-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: #2dd4bf;
+  border: 2px solid #f8fafc;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Subtle custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.32);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.52);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Safe area padding for mobile bottom tab bar */
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+.pt-safe {
+  padding-top: max(0.5rem, env(safe-area-inset-top));
+}

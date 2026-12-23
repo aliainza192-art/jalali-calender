@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f2537"/>
+      <stop offset="55%" stop-color="#144454"/>
+      <stop offset="100%" stop-color="#0c1a27"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#d7eef0" stop-opacity="0.14"/>
+    </linearGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2dd4bf"/>
+      <stop offset="100%" stop-color="#14b8a6"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <circle cx="150" cy="128" r="180" fill="#2dd4bf" fill-opacity="0.14"/>
+  <g transform="translate(106 116)">
+    <rect x="0" y="16" width="300" height="280" rx="44" fill="url(#glass)" stroke="#ffffff" stroke-opacity="0.42" stroke-width="3"/>
+    <path d="M3 60C3 37 22 19 44 19H256C278 19 297 37 297 60V88H3V60Z" fill="url(#bar)"/>
+    <rect x="74" y="-8" width="22" height="52" rx="11" fill="#f8fafc"/>
+    <rect x="204" y="-8" width="22" height="52" rx="11" fill="#f8fafc"/>
+    <circle cx="80" cy="148" r="18" fill="#ffffff" fill-opacity="0.86"/>
+    <circle cx="150" cy="148" r="18" fill="#ffffff" fill-opacity="0.86"/>
+    <circle cx="220" cy="148" r="26" fill="#fb7185"/>
+    <circle cx="80" cy="222" r="18" fill="#ffffff" fill-opacity="0.72"/>
+    <circle cx="150" cy="222" r="18" fill="#ffffff" fill-opacity="0.72"/>
+    <circle cx="220" cy="222" r="18" fill="#ffffff" fill-opacity="0.72"/>
+  </g>
+</svg>
