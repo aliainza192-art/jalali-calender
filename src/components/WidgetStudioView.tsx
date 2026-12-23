@@ -3,6 +3,7 @@ import {
   Copy,
   Check,
   Download,
+  Save,
   Code2,
   SlidersHorizontal,
   Wifi,
@@ -49,6 +50,7 @@ export function WidgetStudioView({
   const [activeSubView, setActiveSubView] = useState<'controls' | 'code'>('controls');
   const [codeTab, setCodeTab] = useState<CodeTab>('layout');
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
+  const [saveNotice, setSaveNotice] = useState(false);
 
   const now = useLiveClock();
   const today = useMemo(() => getTodayJalali(), []);
@@ -598,6 +600,23 @@ export function WidgetStudioView({
                     )
                   }
                 />
+              </div>
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-900/10 dark:border-white/10">
+                <p className="text-xs text-slate-600 dark:text-slate-300">
+                  تغییرات تا اینجا خودکار نگهداری می‌شوند؛ برای تأیید نهایی دکمه ذخیره را بزنید.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    onChangeConfig({ ...config });
+                    setSaveNotice(true);
+                    window.setTimeout(() => setSaveNotice(false), 2200);
+                  }}
+                  className="h-10 px-5 rounded-xl bg-teal-500 text-slate-950 text-sm font-bold flex items-center gap-2 hover:bg-teal-400 transition-colors cursor-pointer"
+                >
+                  {saveNotice ? <Check className="w-4 h-4" /> : <Save className="w-4 h-4" />}
+                  <span>{saveNotice ? 'ذخیره شد' : 'ذخیره تنظیمات'}</span>
+                </button>
               </div>
             </div>
           ) : (
