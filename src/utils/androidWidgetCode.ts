@@ -21,6 +21,8 @@ export function generateAndroidWidgetFiles(config: WidgetConfig) {
   const bgHex = toAndroidHexAlpha(config.opacity, isDarkText);
   const borderHex = toAndroidBorderHex(config.borderOpacity, isDarkText);
   const primaryText = isDarkText ? '#0F172A' : '#FFFFFF';
+  const androidWeight = config.fontWeight === 'bold' ? 'bold' : config.fontWeight === 'medium' ? '500' : 'normal';
+  const dateSize = config.fontSize;
   const secondaryText = isDarkText ? '#B30F172A' : '#CCFFFFFF';
   const accentHex =
     config.accentColor === 'rose'
@@ -102,7 +104,7 @@ export function generateAndroidWidgetFiles(config: WidgetConfig) {
                 android:includeFontPadding="true"
                 android:text="چهارشنبه · زمستان"
                 android:textColor="${accentHex}"
-                android:textSize="13sp"${config.textShadow ? `
+                android:textSize="${Math.max(10, Math.round(dateSize * 0.58))}sp"\n                android:textStyle="${androidWeight}"${config.textShadow ? `
                 android:shadowColor="#99000000"
                 android:shadowDx="0"
                 android:shadowDy="1"
