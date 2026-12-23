@@ -85,6 +85,8 @@ export interface WidgetConfig {
   showWeekdays: boolean;
   usePersianDigits: boolean;
   accentColor: 'teal' | 'rose' | 'amber' | 'slate';
+  fontSize: number; // base date font size in sp
+  fontWeight: 'normal' | 'medium' | 'bold';
 }
 
 export interface AppAppearance {
