@@ -30,7 +30,8 @@ class JalaliWidgetProvider : AppWidgetProvider() {
         super.onReceive(context, intent)
         if (intent.action == Intent.ACTION_DATE_CHANGED ||
             intent.action == Intent.ACTION_TIME_CHANGED ||
-            intent.action == Intent.ACTION_TIMEZONE_CHANGED ||\n            intent.action == "ir.jalali.calendar.WIDGET_SETTINGS_CHANGED") {
+            intent.action == Intent.ACTION_TIMEZONE_CHANGED ||
+            intent.action == "ir.jalali.calendar.WIDGET_SETTINGS_CHANGED") {
             val manager = AppWidgetManager.getInstance(context)
             val ids = manager.getAppWidgetIds(
                 android.content.ComponentName(context, JalaliWidgetProvider::class.java)
@@ -240,7 +241,7 @@ await write('res/xml/jalali_widget_info.xml', `
 
 const baseWidgetLayout = await readFile(join(app, 'res/layout/jalali_widget.xml'), 'utf8');
 await write('res/layout/jalali_widget_normal.xml', baseWidgetLayout.replaceAll('android:textStyle="bold"', 'android:textStyle="normal"'));
-await write('res/layout/jalali_widget_medium.xml', baseWidgetLayout.replaceAll('android:fontFamily="sans-serif"', 'android:fontFamily="sans-serif-medium"'));
+await write('res/layout/jalali_widget_medium.xml', baseWidgetLayout.replaceAll('android:fontFamily="sans-serif"', 'android:fontFamily="sans-serif-medium"').replaceAll('android:textStyle="bold"', 'android:textStyle="normal"'));
 const manifestPath = join(app, 'AndroidManifest.xml');
 let manifest = await readFile(manifestPath, 'utf8');
 if (!manifest.includes('ir.jalali.calendar.widget.JalaliWidgetProvider')) {
