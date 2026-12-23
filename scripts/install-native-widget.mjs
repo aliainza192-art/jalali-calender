@@ -53,6 +53,7 @@ class JalaliWidgetProvider : AppWidgetProvider() {
             val views = RemoteViews(context.packageName, layoutId)
             views.setTextViewTextSize(R.id.widget_date, android.util.TypedValue.COMPLEX_UNIT_SP, fontSize)
             views.setTextViewTextSize(R.id.widget_weekday, android.util.TypedValue.COMPLEX_UNIT_SP, (fontSize * 0.62f).coerceAtLeast(10f))
+            views.setTextViewTextSize(R.id.widget_clock, android.util.TypedValue.COMPLEX_UNIT_SP, fontSize * 1.18f)
             val now = Calendar.getInstance()
             val (year, month, day) = JalaliDate.fromGregorian(
                 now.get(Calendar.YEAR), now.get(Calendar.MONTH) + 1,
@@ -240,6 +241,7 @@ if (!manifest.includes('ir.jalali.calendar.widget.JalaliWidgetProvider')) {
                 <action android:name="android.intent.action.DATE_CHANGED" />
                 <action android:name="android.intent.action.TIME_SET" />
                 <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="ir.jalali.calendar.WIDGET_SETTINGS_CHANGED" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
