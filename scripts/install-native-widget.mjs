@@ -30,7 +30,7 @@ class JalaliWidgetProvider : AppWidgetProvider() {
         super.onReceive(context, intent)
         if (intent.action == Intent.ACTION_DATE_CHANGED ||
             intent.action == Intent.ACTION_TIME_CHANGED ||
-            intent.action == Intent.ACTION_TIMEZONE_CHANGED) {
+            intent.action == Intent.ACTION_TIMEZONE_CHANGED ||\n            intent.action == "ir.jalali.calendar.WIDGET_SETTINGS_CHANGED") {
             val manager = AppWidgetManager.getInstance(context)
             val ids = manager.getAppWidgetIds(
                 android.content.ComponentName(context, JalaliWidgetProvider::class.java)
@@ -41,7 +41,18 @@ class JalaliWidgetProvider : AppWidgetProvider() {
 
     companion object {
         private fun update(context: Context, manager: AppWidgetManager, id: Int) {
-            val views = RemoteViews(context.packageName, R.layout.jalali_widget)
+            val prefs = context.getSharedPreferences("jalali_widget_settings", Context.MODE_PRIVATE)
+            val config = org.json.JSONObject(prefs.getString("config", "{}") ?: "{}")
+            val fontSize = config.optInt("fontSize", 22).coerceIn(14, 34).toFloat()
+            val fontWeight = config.optString("fontWeight", "bold")
+            val layoutId = when (fontWeight) {
+                "normal" -> R.layout.jalali_widget_normal
+                "medium" -> R.layout.jalali_widget_medium
+                else -> R.layout.jalali_widget
+            }
+            val views = RemoteViews(context.packageName, layoutId)
+            views.setTextViewTextSize(R.id.widget_date, android.util.TypedValue.COMPLEX_UNIT_SP, fontSize)
+            views.setTextViewTextSize(R.id.widget_weekday, android.util.TypedValue.COMPLEX_UNIT_SP, (fontSize * 0.62f).coerceAtLeast(10f))
             val now = Calendar.getInstance()
             val (year, month, day) = JalaliDate.fromGregorian(
                 now.get(Calendar.YEAR), now.get(Calendar.MONTH) + 1,
@@ -174,6 +185,31 @@ await write('res/layout/jalali_widget.xml', `
 </LinearLayout>
 `);
 
+await write('java/ir/jalali/calendar/widget/WidgetSettingsPlugin.kt', `
+package ir.jalali.calendar.widget
+import android.content.Intent
+import com.getcapacitor.Plugin
+import com.getcapacitor.PluginCall
+import com.getcapacitor.PluginMethod
+import com.getcapacitor.annotation.CapacitorPlugin
+@CapacitorPlugin(name = "WidgetSettings")
+class WidgetSettingsPlugin : Plugin() {
+    @PluginMethod fun apply(call: PluginCall) {
+        val settings = call.getString("settings")
+        if (settings.isNullOrBlank()) { call.reject("Widget settings are missing"); return }
+        context.getSharedPreferences("jalali_widget_settings", android.content.Context.MODE_PRIVATE).edit().putString("config", settings).apply()
+        context.sendBroadcast(Intent("ir.jalali.calendar.WIDGET_SETTINGS_CHANGED").setPackage(context.packageName))
+        call.resolve()
+    }
+}
+`);
+const mainActivityPath = join(app, 'java/ir/jalali/calendar/MainActivity.kt');
+let mainActivity = await readFile(mainActivityPath, 'utf8');
+if (!mainActivity.includes('WidgetSettingsPlugin::class.java')) {
+  mainActivity = mainActivity.replace('import com.getcapacitor.BridgeActivity', 'import com.getcapacitor.BridgeActivity\\nimport ir.jalali.calendar.widget.WidgetSettingsPlugin');
+  mainActivity = mainActivity.replace('class MainActivity : BridgeActivity() {', 'class MainActivity : BridgeActivity() {\\n    override fun onCreate(savedInstanceState: android.os.Bundle?) {\\n        registerPlugin(WidgetSettingsPlugin::class.java)\\n        super.onCreate(savedInstanceState)\\n    }');
+  await writeFile(mainActivityPath, mainActivity, 'utf8');
+}
 await write('res/xml/jalali_widget_info.xml', `
 <?xml version="1.0" encoding="utf-8"?>
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
@@ -188,6 +224,9 @@ await write('res/xml/jalali_widget_info.xml', `
     android:widgetCategory="home_screen" />
 `);
 
+const baseWidgetLayout = await readFile(join(app, 'res/layout/jalali_widget.xml'), 'utf8');
+await write('res/layout/jalali_widget_normal.xml', baseWidgetLayout.replaceAll('android:textStyle="bold"', 'android:textStyle="normal"'));
+await write('res/layout/jalali_widget_medium.xml', baseWidgetLayout.replaceAll('android:fontFamily="sans-serif"', 'android:fontFamily="sans-serif-medium"'));
 const manifestPath = join(app, 'AndroidManifest.xml');
 let manifest = await readFile(manifestPath, 'utf8');
 if (!manifest.includes('ir.jalali.calendar.widget.JalaliWidgetProvider')) {
