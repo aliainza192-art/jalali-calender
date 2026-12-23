@@ -208,23 +208,19 @@ export function WidgetStudioView({
                 <div className="flex items-center justify-between gap-2">
                   <div className="min-w-0">
                     <div
-                      className={`font-extrabold leading-tight tabular-nums ${
-                        config.size === '4x1' ? 'text-lg' : 'text-2xl'
-                      }`}
+                      className={`leading-tight tabular-nums ${config.fontWeight === 'bold' ? 'font-extrabold' : config.fontWeight === 'medium' ? 'font-semibold' : 'font-normal'}`} style={{ fontSize: `${config.fontSize}px` }}
                     >
                       {toPersianDigits(today.jd, config.usePersianDigits)}{' '}
                       {JALALI_MONTHS[today.jm - 1]}{' '}
                       {toPersianDigits(today.jy, config.usePersianDigits)}
                     </div>
-                    <div className={`text-xs font-medium mt-0.5 ${accentClass}`}>
+                    <div className={`mt-0.5 ${config.fontWeight === 'bold' ? 'font-semibold' : config.fontWeight === 'medium' ? 'font-medium' : 'font-normal'} ${accentClass}`} style={{ fontSize: `${Math.max(10, Math.round(config.fontSize * 0.58))}px` }}>
                       {WEEKDAYS_FA[wdIdx]} · {season.name}
                     </div>
                   </div>
                   {config.showClock && (
                     <div
-                      className={`font-bold tabular-nums shrink-0 tracking-tight ${
-                        config.size === '4x1' ? 'text-xl' : 'text-3xl'
-                      }`}
+                      className={`tabular-nums shrink-0 tracking-tight ${config.fontWeight === 'bold' ? 'font-bold' : config.fontWeight === 'medium' ? 'font-semibold' : 'font-normal'}`} style={{ fontSize: `${Math.round(config.fontSize * 1.18)}px` }}
                     >
                       {clockStr}
                     </div>
@@ -491,6 +487,41 @@ export function WidgetStudioView({
                   unit="px"
                   onChange={(v) => update({ radius: v })}
                 />
+              </div>
+
+              {/* Typography controls */}
+              <div className="rounded-2xl glass-subtle p-4 space-y-4">
+                <div>
+                  <h3 className="text-sm font-bold text-slate-900 dark:text-white">فونت ویجت</h3>
+                  <p className="text-[11px] opacity-70 mt-1">اندازه و ضخامت نوشته‌ها را تنظیم کن؛ پیش‌نمایش هم‌زمان تغییر می‌کند.</p>
+                </div>
+                <SliderField
+                  label="اندازه فونت تاریخ"
+                  value={config.fontSize}
+                  min={14}
+                  max={34}
+                  unit="sp"
+                  onChange={(v) => update({ fontSize: v })}
+                />
+                <div>
+                  <div className="text-xs font-semibold text-slate-800 dark:text-slate-200 mb-2">ضخامت فونت</div>
+                  <div className="grid grid-cols-3 gap-2">
+                    {([
+                      { id: 'normal', label: 'معمولی' },
+                      { id: 'medium', label: 'نیمه‌پررنگ' },
+                      { id: 'bold', label: 'پررنگ' },
+                    ] as const).map((w) => (
+                      <button key={w.id} type="button" aria-pressed={config.fontWeight === w.id}
+                        onClick={() => update({ fontWeight: w.id })}
+                        className={`h-10 rounded-xl text-xs ${config.fontWeight === w.id ? 'bg-teal-500 text-slate-950 font-bold' : 'glass-subtle'}`}>
+                        {w.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                <div className="rounded-xl bg-slate-900/5 dark:bg-white/5 p-3 text-center" style={{ fontSize: config.fontSize, fontWeight: config.fontWeight === 'bold' ? 700 : config.fontWeight === 'medium' ? 500 : 400 }}>
+                  نمونه فونت فارسی · ۱۴۰۵
+                </div>
               </div>
 
               {/* Text color & accent */}
