@@ -1,4 +1,4 @@
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile, readdir } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 
 const root = process.cwd();
@@ -204,7 +204,20 @@ class WidgetSettingsPlugin : Plugin() {
     }
 }
 `);
-const mainActivityPath = join(app, 'java/ir/jalali/calendar/MainActivity.kt');
+const findMainActivity = async (directory) => {
+  for (const entry of await readdir(directory, { withFileTypes: true })) {
+    const target = join(directory, entry.name);
+    if (entry.isDirectory()) {
+      const found = await findMainActivity(target);
+      if (found) return found;
+    } else if (entry.name === 'MainActivity.kt') {
+      return target;
+    }
+  }
+  return null;
+};
+const mainActivityPath = await findMainActivity(join(app, 'java'));
+if (!mainActivityPath) throw new Error('Capacitor MainActivity.kt was not found');
 let mainActivity = await readFile(mainActivityPath, 'utf8');
 if (!mainActivity.includes('WidgetSettingsPlugin::class.java')) {
   mainActivity = mainActivity.replace('import com.getcapacitor.BridgeActivity', 'import com.getcapacitor.BridgeActivity\\nimport ir.jalali.calendar.widget.WidgetSettingsPlugin');
