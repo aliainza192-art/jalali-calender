@@ -105,7 +105,8 @@ export function generateAndroidWidgetFiles(config: WidgetConfig) {
                 android:includeFontPadding="true"
                 android:text="چهارشنبه · زمستان"
                 android:textColor="${accentHex}"
-                android:textSize="${Math.max(10, Math.round(dateSize * 0.58))}sp"\n                android:textStyle="${androidWeight}"${config.textShadow ? `
+                android:textSize="${Math.max(10, Math.round(dateSize * 0.58))}sp"
+                android:textStyle="${androidWeight}"${config.textShadow ? `
                 android:shadowColor="#99000000"
                 android:shadowDx="0"
                 android:shadowDy="1"
