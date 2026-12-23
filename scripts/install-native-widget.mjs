@@ -12,6 +12,7 @@ const write = async (relative, content) => {
 await write('java/ir/jalali/calendar/widget/JalaliWidgetProvider.kt', `
 package ir.jalali.calendar.widget
 
+import ir.jalali.calendar.R
 import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProvider
