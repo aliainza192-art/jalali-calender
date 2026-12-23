@@ -226,19 +226,33 @@ if (!mainActivity.includes('WidgetSettingsPlugin')) {
       'import com.getcapacitor.BridgeActivity',
       'import com.getcapacitor.BridgeActivity\nimport ir.jalali.calendar.widget.WidgetSettingsPlugin'
     );
-    mainActivity = mainActivity.replace(
-      'class MainActivity : BridgeActivity() {',
-      'class MainActivity : BridgeActivity() {\n    override fun onCreate(savedInstanceState: android.os.Bundle?) {\n        registerPlugin(WidgetSettingsPlugin::class.java)\n        super.onCreate(savedInstanceState)\n    }'
-    );
+    if (mainActivity.includes('override fun onCreate(')) {
+      mainActivity = mainActivity.replace(
+        'super.onCreate(savedInstanceState)',
+        'registerPlugin(WidgetSettingsPlugin::class.java)\n        super.onCreate(savedInstanceState)'
+      );
+    } else {
+      mainActivity = mainActivity.replace(
+        'class MainActivity : BridgeActivity() {',
+        'class MainActivity : BridgeActivity() {\n    override fun onCreate(savedInstanceState: android.os.Bundle?) {\n        registerPlugin(WidgetSettingsPlugin::class.java)\n        super.onCreate(savedInstanceState)\n    }'
+      );
+    }
   } else {
     mainActivity = mainActivity.replace(
       'import com.getcapacitor.BridgeActivity;',
       'import com.getcapacitor.BridgeActivity;\nimport ir.jalali.calendar.widget.WidgetSettingsPlugin;'
     );
-    mainActivity = mainActivity.replace(
-      'public class MainActivity extends BridgeActivity {',
-      'public class MainActivity extends BridgeActivity {\n    @Override\n    public void onCreate(android.os.Bundle savedInstanceState) {\n        registerPlugin(WidgetSettingsPlugin.class);\n        super.onCreate(savedInstanceState);\n    }'
-    );
+    if (mainActivity.includes('void onCreate(')) {
+      mainActivity = mainActivity.replace(
+        'super.onCreate(savedInstanceState);',
+        'registerPlugin(WidgetSettingsPlugin.class);\n        super.onCreate(savedInstanceState);'
+      );
+    } else {
+      mainActivity = mainActivity.replace(
+        'public class MainActivity extends BridgeActivity {',
+        'public class MainActivity extends BridgeActivity {\n    @Override\n    public void onCreate(android.os.Bundle savedInstanceState) {\n        registerPlugin(WidgetSettingsPlugin.class);\n        super.onCreate(savedInstanceState);\n    }'
+      );
+    }
   }
   await writeFile(mainActivityPath, mainActivity, 'utf8');
 }
