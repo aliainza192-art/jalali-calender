@@ -211,18 +211,35 @@ const findMainActivity = async (directory) => {
     if (entry.isDirectory()) {
       const found = await findMainActivity(target);
       if (found) return found;
-    } else if (entry.name === 'MainActivity.kt') {
+    } else if (entry.name === 'MainActivity.kt' || entry.name === 'MainActivity.java') {
       return target;
     }
   }
   return null;
 };
 const mainActivityPath = await findMainActivity(join(app, 'java'));
-if (!mainActivityPath) throw new Error('Capacitor MainActivity.kt was not found');
+if (!mainActivityPath) throw new Error('Capacitor MainActivity source file was not found');
 let mainActivity = await readFile(mainActivityPath, 'utf8');
-if (!mainActivity.includes('WidgetSettingsPlugin::class.java')) {
-  mainActivity = mainActivity.replace('import com.getcapacitor.BridgeActivity', 'import com.getcapacitor.BridgeActivity\\nimport ir.jalali.calendar.widget.WidgetSettingsPlugin');
-  mainActivity = mainActivity.replace('class MainActivity : BridgeActivity() {', 'class MainActivity : BridgeActivity() {\\n    override fun onCreate(savedInstanceState: android.os.Bundle?) {\\n        registerPlugin(WidgetSettingsPlugin::class.java)\\n        super.onCreate(savedInstanceState)\\n    }');
+if (!mainActivity.includes('WidgetSettingsPlugin')) {
+  if (mainActivityPath.endsWith('.kt')) {
+    mainActivity = mainActivity.replace(
+      'import com.getcapacitor.BridgeActivity',
+      'import com.getcapacitor.BridgeActivity\\nimport ir.jalali.calendar.widget.WidgetSettingsPlugin'
+    );
+    mainActivity = mainActivity.replace(
+      'class MainActivity : BridgeActivity() {',
+      'class MainActivity : BridgeActivity() {\\n    override fun onCreate(savedInstanceState: android.os.Bundle?) {\\n        registerPlugin(WidgetSettingsPlugin::class.java)\\n        super.onCreate(savedInstanceState)\\n    }'
+    );
+  } else {
+    mainActivity = mainActivity.replace(
+      'import com.getcapacitor.BridgeActivity;',
+      'import com.getcapacitor.BridgeActivity;\\nimport ir.jalali.calendar.widget.WidgetSettingsPlugin;'
+    );
+    mainActivity = mainActivity.replace(
+      'public class MainActivity extends BridgeActivity {',
+      'public class MainActivity extends BridgeActivity {\\n    @Override\\n    public void onCreate(android.os.Bundle savedInstanceState) {\\n        registerPlugin(WidgetSettingsPlugin.class);\\n        super.onCreate(savedInstanceState);\\n    }'
+    );
+  }
   await writeFile(mainActivityPath, mainActivity, 'utf8');
 }
 await write('res/xml/jalali_widget_info.xml', `
