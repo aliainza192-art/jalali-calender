@@ -22,6 +22,7 @@ import {
   getJalaliWeekday,
 } from './utils/jalali';
 import { useLocalStorage } from './hooks/useLocalStorage';
+import { syncNativeWidgetSettings } from './utils/nativeWidgetSettings';
 import { useLiveClock } from './hooks/useLiveClock';
 import { GlassBackground } from './components/GlassBackground';
 import { CalendarGrid } from './components/CalendarGrid';
@@ -89,6 +90,12 @@ export default function App() {
     DEFAULT_WIDGET
   );
   const [notes, setNotes] = useLocalStorage<UserNote[]>('jalali_notes_v1', []);
+
+  // Persist typography changes to the Android home-screen widget.
+  useEffect(() => {
+    const timeout = window.setTimeout(() => syncNativeWidgetSettings(widgetConfig), 180);
+    return () => window.clearTimeout(timeout);
+  }, [widgetConfig]);
 
   // Sync Tailwind .dark class & live glass opacity CSS variables
   useEffect(() => {
