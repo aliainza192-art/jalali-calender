@@ -94,17 +94,15 @@ private object JalaliDate {
 }
 `);
 
-// Resolve the generated Android namespace so the widget can import its R class.
-const gradleFile = join(root, 'android/app/build.gradle');
-const gradleKtsFile = join(root, 'android/app/build.gradle.kts');
-let gradleText = '';
-try { gradleText = await readFile(gradleFile, 'utf8'); }
-catch { gradleText = await readFile(gradleKtsFile, 'utf8'); }
-const namespaceMatch = gradleText.match(/namespace\\s*(?:=\\s*)?["']([^"']+)["']/);
-if (!namespaceMatch) throw new Error('Android namespace not found in app Gradle file');
+// Capacitor appId/Android namespace is ir.jalali.calendar.
 const kotlinPath = join(app, 'java/ir/jalali/calendar/widget/JalaliWidgetProvider.kt');
 let kotlinText = await readFile(kotlinPath, 'utf8');
-kotlinText = kotlinText.replace('import ir.jalali.calendar.R', 'import ' + namespaceMatch[1] + '.R');
+if (!kotlinText.includes('import ir.jalali.calendar.R')) {
+  kotlinText = kotlinText.replace(
+    'package ir.jalali.calendar.widget',
+    'package ir.jalali.calendar.widget\\n\\nimport ir.jalali.calendar.R'
+  );
+}
 await writeFile(kotlinPath, kotlinText, 'utf8');
 
 await write('res/layout/jalali_widget.xml', `
