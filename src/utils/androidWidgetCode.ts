@@ -57,6 +57,7 @@ export function generateAndroidWidgetFiles(config: WidgetConfig) {
     android:background="@drawable/bg_jalali_transparent_widget"
     android:gravity="center_vertical"
     android:layoutDirection="rtl"
+    android:textDirection="rtl"
     android:orientation="vertical"
     android:padding="16dp">
 
@@ -76,7 +77,11 @@ export function generateAndroidWidgetFiles(config: WidgetConfig) {
                 android:id="@+id/txt_jalali_date"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:fontFamily="sans-serif-medium"
+                android:fontFamily="sans-serif"
+                android:textDirection="rtl"
+                android:textAlignment="viewStart"
+                android:gravity="start"
+                android:includeFontPadding="true"
                 android:text="۲ دی ۱۴۰۵"
                 android:textColor="${primaryText}"
                 android:textSize="22sp"
@@ -91,6 +96,10 @@ export function generateAndroidWidgetFiles(config: WidgetConfig) {
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
+                android:textDirection="rtl"
+                android:textAlignment="viewStart"
+                android:gravity="start"
+                android:includeFontPadding="true"
                 android:text="چهارشنبه · زمستان"
                 android:textColor="${accentHex}"
                 android:textSize="13sp"${config.textShadow ? `
