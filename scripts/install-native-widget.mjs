@@ -46,7 +46,7 @@ class JalaliWidgetProvider : AppWidgetProvider() {
                 now.get(Calendar.YEAR), now.get(Calendar.MONTH) + 1,
                 now.get(Calendar.DAY_OF_MONTH)
             )
-            val date = "$day ${JalaliDate.months[month - 1]} $year"
+            val date = "$day \${JalaliDate.months[month - 1]} $year"
             val weekday = JalaliDate.weekdays[now.get(Calendar.DAY_OF_WEEK) - 1]
             views.setTextViewText(R.id.widget_date, JalaliDate.fa(date))
             views.setTextViewText(R.id.widget_weekday, weekday)
