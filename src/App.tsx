@@ -200,11 +200,11 @@ export default function App() {
 
       {/* Clean 3-zone top bar */}
       <header className="sticky top-0 z-30 backdrop-blur-md bg-white/10 dark:bg-slate-950/20 border-b border-slate-900/10 dark:border-white/12 pt-safe">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-8">
+        <div className="w-full max-w-6xl mx-auto px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-8 min-w-0">
           <button
             type="button"
             onClick={() => setActiveTab('calendar')}
-            className="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white whitespace-nowrap shrink-0 cursor-pointer"
+            className="text-base sm:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white whitespace-nowrap shrink min-w-0 cursor-pointer"
           >
             تقویم جلالی
           </button>
@@ -232,7 +232,7 @@ export default function App() {
           <button
             type="button"
             onClick={() => setAppearanceOpen(true)}
-            className="h-10 px-3.5 rounded-xl glass-subtle text-xs font-medium text-slate-900 dark:text-white hover:bg-white/15 flex items-center gap-2 whitespace-nowrap shrink-0 transition-colors cursor-pointer"
+            className="h-10 px-2.5 sm:px-3.5 rounded-xl glass-subtle text-[11px] sm:text-xs font-medium text-slate-900 dark:text-white hover:bg-white/15 flex items-center gap-1.5 sm:gap-2 whitespace-nowrap shrink-0 transition-colors cursor-pointer"
           >
             <SlidersHorizontal className="w-4 h-4" />
             <span>ظاهر و شفافیت</span>
@@ -241,7 +241,7 @@ export default function App() {
       </header>
 
       {/* Main Content */}
-      <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 pt-5 sm:pt-7 pb-28 md:pb-12 space-y-5">
+      <main className="flex-1 max-w-6xl w-full min-w-0 mx-auto px-3 sm:px-6 pt-5 sm:pt-7 pb-28 md:pb-12 space-y-5">
         {/* Quiet live ambient header strip on calendar view */}
         {activeTab === 'calendar' && (
           <div className="flex flex-wrap items-baseline justify-between gap-3 px-1">
@@ -271,8 +271,8 @@ export default function App() {
         )}
 
         {activeTab === 'calendar' && (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-            <div className="lg:col-span-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-start min-w-0">
+            <div className="lg:col-span-8 min-w-0 w-full">
               <CalendarGrid
                 viewYear={viewYear}
                 viewMonth={viewMonth}
@@ -289,7 +289,7 @@ export default function App() {
                 onGoToday={handleGoToday}
               />
             </div>
-            <div className="lg:col-span-4">
+            <div className="lg:col-span-4 min-w-0 w-full">
               <DayDetailPanel
                 selectedDate={selectedDate}
                 notes={notes}
