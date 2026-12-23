@@ -94,16 +94,6 @@ private object JalaliDate {
 }
 `);
 
-// Capacitor appId/Android namespace is ir.jalali.calendar.
-const kotlinPath = join(app, 'java/ir/jalali/calendar/widget/JalaliWidgetProvider.kt');
-let kotlinText = await readFile(kotlinPath, 'utf8');
-if (!kotlinText.includes('import ir.jalali.calendar.R')) {
-  kotlinText = kotlinText.replace(
-    'package ir.jalali.calendar.widget',
-    'package ir.jalali.calendar.widget\\n\\nimport ir.jalali.calendar.R'
-  );
-}
-await writeFile(kotlinPath, kotlinText, 'utf8');
 
 await write('res/layout/jalali_widget.xml', `
 <?xml version="1.0" encoding="utf-8"?>
