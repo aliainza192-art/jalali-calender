@@ -21,7 +21,8 @@ export function generateAndroidWidgetFiles(config: WidgetConfig) {
   const bgHex = toAndroidHexAlpha(config.opacity, isDarkText);
   const borderHex = toAndroidBorderHex(config.borderOpacity, isDarkText);
   const primaryText = isDarkText ? '#0F172A' : '#FFFFFF';
-  const androidWeight = config.fontWeight === 'bold' ? 'bold' : config.fontWeight === 'medium' ? '500' : 'normal';
+  const androidWeight = config.fontWeight === 'bold' ? 'bold' : 'normal';
+  const androidFontFamily = config.fontWeight === 'medium' ? 'sans-serif-medium' : 'sans-serif';
   const dateSize = config.fontSize;
   const secondaryText = isDarkText ? '#B30F172A' : '#CCFFFFFF';
   const accentHex =
