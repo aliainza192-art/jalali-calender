@@ -58,6 +58,8 @@ const DEFAULT_WIDGET: WidgetConfig = {
   showWeekdays: true,
   usePersianDigits: true,
   accentColor: 'teal',
+  fontSize: 22,
+  fontWeight: 'bold',
 };
 
 const NAV_ITEMS: { id: TabId; label: string; icon: typeof CalendarDays }[] = [
