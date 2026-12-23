@@ -164,29 +164,29 @@ export function CalendarGrid({
 
   return (
     <section
-      className="glass-panel rounded-3xl p-4 sm:p-6 transition-all duration-200"
+      className="glass-panel rounded-3xl p-3 sm:p-6 w-full min-w-0 overflow-hidden transition-all duration-200"
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
       aria-label="شبکه ماهانه تقویم جلالی"
     >
       {/* Top month controls */}
-      <div className="flex items-center justify-between gap-3 mb-5">
-        <div className="flex items-center gap-2 min-w-0">
+      <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3 mb-4 sm:mb-5 min-w-0">
+        <div className="flex items-center gap-2 min-w-0 flex-1">
           <button
             type="button"
             onClick={() => setPickerOpen((o) => !o)}
             className="text-right group rounded-2xl px-2 py-1.5 -mx-2 hover:bg-white/10 dark:hover:bg-white/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400"
             aria-expanded={pickerOpen}
           >
-            <div className="flex items-baseline gap-2">
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white whitespace-nowrap">
+            <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+              <h2 className="text-xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
                 {JALALI_MONTHS[viewMonth - 1]}
               </h2>
               <span className="text-xl sm:text-2xl font-light text-teal-700 dark:text-teal-300 tabular-nums">
                 {toPersianDigits(viewYear, usePersianDigits)}
               </span>
             </div>
-            <div className="text-xs text-slate-700 dark:text-slate-300/90 mt-0.5 flex items-center gap-2 tabular-nums whitespace-nowrap overflow-hidden text-ellipsis">
+            <div className="text-[10px] sm:text-xs text-slate-700 dark:text-slate-300/90 mt-1 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 tabular-nums leading-relaxed">
               <span>{toPersianDigits(gregMonthRange, usePersianDigits)} میلادی</span>
               <span aria-hidden="true">·</span>
               <span>{toPersianDigits(hijriMonthRange, usePersianDigits)} قمری</span>
@@ -200,7 +200,7 @@ export function CalendarGrid({
           </button>
         </div>
 
-        <div className="flex items-center gap-1.5 shrink-0">
+        <div className="flex items-center gap-1.5 shrink-0 ms-auto">
           {!isViewingTodayMonth && (
             <button
               type="button"
@@ -294,7 +294,7 @@ export function CalendarGrid({
       )}
 
       {/* Weekday header */}
-      <div className="grid grid-cols-7 gap-1 sm:gap-1.5 mb-2 text-center">
+      <div className="grid grid-cols-7 gap-0.5 sm:gap-1.5 mb-2 text-center min-w-0">
         {WEEKDAYS_SHORT_FA.map((day, idx) => (
           <div
             key={day}
@@ -313,7 +313,7 @@ export function CalendarGrid({
       </div>
 
       {/* Days grid */}
-      <div className="grid grid-cols-7 gap-1 sm:gap-1.5">
+      <div className="grid grid-cols-7 gap-0.5 sm:gap-1.5 min-w-0">
         {cells.map((cell) => {
           const { date, g, h, inCurrentMonth, isHoliday, isToday, isSelected, occasions, noteCount } =
             cell;
@@ -330,7 +330,7 @@ export function CalendarGrid({
               aria-pressed={isSelected}
               className={[
                 'relative flex flex-col items-center justify-center rounded-2xl transition-all duration-150 cursor-pointer',
-                'min-h-[54px] sm:min-h-[68px] p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400',
+                'min-h-[48px] sm:min-h-[68px] min-w-0 p-0.5 sm:p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400',
                 inCurrentMonth ? 'opacity-100' : 'opacity-35',
                 isSelected
                   ? 'bg-teal-500/28 dark:bg-teal-400/25 ring-2 ring-teal-500 dark:ring-teal-300'
