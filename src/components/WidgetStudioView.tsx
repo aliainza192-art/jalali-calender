@@ -156,11 +156,7 @@ export function WidgetStudioView({
   const widgetBorderRgba = isDarkText
     ? `rgba(15, 23, 42, ${config.borderOpacity / 100})`
     : `rgba(255, 255, 255, ${config.borderOpacity / 100})`;
-  const textShadowStyle = config.textShadow
-    ? isDarkText
-      ? '0 1px 6px rgba(255,255,255,0.65)'
-      : '0 2px 10px rgba(0,0,0,0.68)'
-    : 'none';
+  const textShadowStyle = 'none';
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
