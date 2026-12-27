@@ -32,6 +32,11 @@ jobs:
         run: npx cap sync android
       - name: Install native transparent calendar widget
         run: node scripts/install-native-widget.mjs
+      - name: Install bundled Persian font
+        run: |
+          mkdir -p android/app/src/main/res/font
+          curl -fL --retry 3 "https://fonts.gstatic.com/s/vazirmatn/v16/Dxx78j6PP2D_kU2muijPEe1n2vVbfJRklWgzOReZ72DF_QY.ttf" -o android/app/src/main/res/font/vazirmatn_regular.ttf
+          test -s android/app/src/main/res/font/vazirmatn_regular.ttf
       - name: Build debug APK
         working-directory: android
         run: chmod +x gradlew && ./gradlew assembleDebug
