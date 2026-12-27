@@ -277,6 +277,7 @@ await write('res/values/strings.xml', `
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">تقویم شمسی</string>
+    <string name="title_activity_main">تقویم شمسی</string>
     <string name="widget_name">تقویم شمسی</string>
     <string name="widget_description">ویجت تقویم شمسی</string>
 </resources>
