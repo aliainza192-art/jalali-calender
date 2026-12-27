@@ -1,7 +1,7 @@
 {
   "id": "/",
-  "name": "تقویم شمسی",
-  "short_name": "تقویم شمسی",
+  "name": "جلالی",
+  "short_name": "جلالی",
   "description": "تقویم شمسی ایرانی با مناسبت‌ها و تعطیلات رسمی، تبدیل تاریخ، یادداشت‌های شخصی و ویجت کاملاً شفاف.",
   "lang": "fa",
   "dir": "rtl",
@@ -11,7 +11,11 @@
   "orientation": "portrait-primary",
   "theme_color": "#0f1f2c",
   "background_color": "#0c1824",
-  "categories": ["productivity", "utilities", "lifestyle"],
+  "categories": [
+    "productivity",
+    "utilities",
+    "lifestyle"
+  ],
   "icons": [
     {
       "src": "/pwa-192x192.png",
