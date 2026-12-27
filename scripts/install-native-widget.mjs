@@ -45,7 +45,7 @@ class JalaliWidgetProvider : AppWidgetProvider() {
             val prefs = context.getSharedPreferences("jalali_widget_settings", Context.MODE_PRIVATE)
             val config = org.json.JSONObject(prefs.getString("config", "{}") ?: "{}")
             val fontSize = config.optInt("fontSize", 22).coerceIn(14, 34).toFloat()
-            val fontWeight = config.optString("fontWeight", "bold")
+            val fontWeight = "normal"
             val layoutId = when (fontWeight) {
                 "normal" -> R.layout.jalali_widget_normal
                 "medium" -> R.layout.jalali_widget_medium
@@ -136,34 +136,32 @@ await write('res/layout/jalali_widget.xml', `
             android:id="@+id/widget_date"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="۲ دی ۱۴۰۵"
+            android:text="۴ دی ۱۴۰۵"
             android:textColor="#FFFFFFFF"
             android:textSize="21sp"
-            android:textStyle="bold"
-            android:fontFamily="sans-serif"
-            android:textLocale="fa"
-            android:letterSpacing="0"
-            android:textScaleX="1"
+            android:textStyle="normal"
+            android:fontFamily="sans-serif-medium"
+            android:fontFeatureSettings="kern"
             android:textDirection="rtl"
             android:textAlignment="viewStart"
             android:gravity="start"
-            android:includeFontPadding="true" />
+            android:includeFontPadding="false" />
 
         <TextView
             android:id="@+id/widget_weekday"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="5dp"
-            android:text="چهارشنبه"
+            android:text="یکشنبه"
             android:textColor="#FF54E2D0"
             android:textSize="13sp"
-            android:fontFamily="sans-serif"
-            android:letterSpacing="0"
-            android:textScaleX="1"
+            android:textStyle="normal"
+            android:fontFamily="sans-serif-medium"
+            android:fontFeatureSettings="kern"
             android:textDirection="rtl"
             android:textAlignment="viewStart"
             android:gravity="start"
-            android:includeFontPadding="true" />
+            android:includeFontPadding="false" />
     </LinearLayout>
 
     <TextClock
@@ -174,14 +172,9 @@ await write('res/layout/jalali_widget.xml', `
         android:format24Hour="HH:mm"
         android:textColor="#FFFFFFFF"
         android:textSize="23sp"
-        android:textStyle="bold"
-        android:fontFamily="sans-serif"
-        android:textLocale="fa"
-        android:includeFontPadding="false"
-        android:shadowColor="#99000000"
-        android:shadowDx="0"
-        android:shadowDy="1"
-        android:shadowRadius="3" />
+        android:textStyle="normal"
+        android:fontFamily="sans-serif-medium"
+        android:includeFontPadding="false" />
 </LinearLayout>
 `);
 
@@ -276,9 +269,9 @@ await write('res/layout/jalali_widget_medium.xml', baseWidgetLayout.replaceAll('
 await write('res/values/strings.xml', `
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">تقویم شمسی</string>
+    <string name="app_name">تقویم</string>
     <string name="title_activity_main">تقویم شمسی</string>
-    <string name="widget_name">تقویم شمسی</string>
+    <string name="widget_name">تقویم</string>
     <string name="widget_description">ویجت تقویم شمسی</string>
 </resources>
 `);
