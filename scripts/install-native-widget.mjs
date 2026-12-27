@@ -135,7 +135,7 @@ await write('res/layout/jalali_widget.xml', `
             android:textColor="#FFFFFFFF"
             android:textSize="21sp"
             android:textStyle="normal"
-            android:fontFamily="sans-serif-medium"
+            android:fontFamily="@font/vazirmatn_regular"
             android:textLocale="fa"
             android:fontFeatureSettings="kern"
             android:textDirection="rtl"
@@ -152,7 +152,7 @@ await write('res/layout/jalali_widget.xml', `
             android:textColor="#FF54E2D0"
             android:textSize="13sp"
             android:textStyle="normal"
-            android:fontFamily="sans-serif-medium"
+            android:fontFamily="@font/vazirmatn_regular"
             android:textLocale="fa"
             android:fontFeatureSettings="kern"
             android:textDirection="rtl"
@@ -170,7 +170,7 @@ await write('res/layout/jalali_widget.xml', `
         android:textColor="#FFFFFFFF"
         android:textSize="23sp"
         android:textStyle="normal"
-        android:fontFamily="sans-serif-medium"
+        android:fontFamily="@font/vazirmatn_regular"
         android:textLocale="fa"
         android:includeFontPadding="false" />
 </LinearLayout>
@@ -262,13 +262,13 @@ await write('res/xml/jalali_widget_info.xml', `
 
 const baseWidgetLayout = await readFile(join(app, 'res/layout/jalali_widget.xml'), 'utf8');
 await write('res/layout/jalali_widget_normal.xml', baseWidgetLayout.replaceAll('android:textStyle="bold"', 'android:textStyle="normal"'));
-await write('res/layout/jalali_widget_medium.xml', baseWidgetLayout.replaceAll('android:fontFamily="sans-serif"', 'android:fontFamily="sans-serif-medium"').replaceAll('android:textStyle="bold"', 'android:textStyle="normal"'));
+await write('res/layout/jalali_widget_medium.xml', baseWidgetLayout.replaceAll('android:fontFamily="@font/vazirmatn_regular"', 'android:fontFamily="@font/vazirmatn_regular"').replaceAll('android:textStyle="bold"', 'android:textStyle="normal"'));
 // Set a single canonical Persian app/widget label in Android resources.
 await write('res/values/strings.xml', `
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">تقویم</string>
-    <string name="title_activity_main">تقویم شمسی</string>
+    <string name="app_name">جلالی</string>
+    <string name="title_activity_main">جلالی</string>
     <string name="widget_name">تقویم</string>
     <string name="widget_description">ویجت تقویم شمسی</string>
 </resources>
