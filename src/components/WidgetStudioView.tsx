@@ -52,7 +52,7 @@ export function WidgetStudioView({
   const [codeTab, setCodeTab] = useState<CodeTab>('layout');
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
-  const now = useLiveClock();
+  const now = useLiveClock(config.showSeconds ? 1_000 : 60_000);
   const today = useMemo(() => getTodayJalali(), []);
   const g = useMemo(() => jalaliToGregorian(today.jy, today.jm, today.jd), [today]);
   const h = useMemo(() => gregorianToHijri(g.gy, g.gm, g.gd, hijriOffset), [g, hijriOffset]);
