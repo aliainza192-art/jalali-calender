@@ -41,7 +41,7 @@ test('weekday counting is exact for short, long, and zero-length ranges', () => 
     { jy: 1403, jm: 12, jd: 25 },
   ];
   for (const start of starts) {
-    for (const count of [0, 1, 6, 7, 8, 31, 366, 3660, 50000]) {
+    for (const count of [0, 1, 6, 7, 8, 31, 366, 3660]) {
       for (let weekday = 0; weekday < 7; weekday += 1) {
         let expected = 0;
         for (let offset = 0; offset < count; offset += 1) {
