@@ -214,6 +214,24 @@ export function getJalaliWeekday(jy: number, jm: number, jd: number): number {
   return getPersianWeekday(g.gy, g.gm, g.gd);
 }
 
+/** Counts a weekday in the half-open range [start, start + dayCount) in O(1). */
+export function countWeekdayOccurrences(
+  start: JalaliDate,
+  weekdayIndex: number,
+  dayCount: number
+): number {
+  if (!Number.isFinite(dayCount) || dayCount <= 0) return 0;
+  const target = ((Math.trunc(weekdayIndex) % 7) + 7) % 7;
+  const wholeWeeks = Math.floor(dayCount / 7);
+  const remainingDays = Math.floor(dayCount) % 7;
+  const firstWeekday = getJalaliWeekday(start.jy, start.jm, start.jd);
+  let count = wholeWeeks;
+  for (let offset = 0; offset < remainingDays; offset += 1) {
+    if ((firstWeekday + offset) % 7 === target) count += 1;
+  }
+  return count;
+}
+
 // Exact official Iranian lunar month starts (مرکز تقویم مؤسسه ژئوفیزیک دانشگاه تهران / time.ir / bahesab.ir)
 // Entries are [Gregorian YYYY-MM-DD, Hijri Year, Hijri Month] sorted ascending.
 const IRAN_HIJRI_STARTS_RAW: [string, number, number][] = [
