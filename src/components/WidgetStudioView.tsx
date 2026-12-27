@@ -389,12 +389,12 @@ export function WidgetStudioView({
                   {[
                     {
                       label: 'کاملاً شفاف (۰٪)',
-                      patch: { opacity: 0, blur: 0, borderOpacity: 0, textShadow: true },
+                      patch: { opacity: 0, blur: 0, borderOpacity: 0, textShadow: false },
                       active: config.opacity === 0 && config.blur === 0,
                     },
                     {
                       label: 'شیشه‌ای ظریف (۱۲٪)',
-                      patch: { opacity: 12, blur: 10, borderOpacity: 18, textShadow: true },
+                      patch: { opacity: 12, blur: 10, borderOpacity: 18, textShadow: false },
                       active: config.opacity === 12 && config.blur === 10,
                     },
                     {
@@ -622,7 +622,7 @@ export function WidgetStudioView({
                   onChange={(v) =>
                     update(
                       v
-                        ? { opacity: 0, blur: 0, borderOpacity: 0, textShadow: true }
+                        ? { opacity: 0, blur: 0, borderOpacity: 0, textShadow: false }
                         : { opacity: 14, blur: 10, borderOpacity: 20 }
                     )
                   }
