@@ -6,7 +6,6 @@ import {
   HIJRI_MONTHS_FA,
   JALALI_MONTHS,
   WEEKDAYS_FA,
-  addJalaliDays,
   calculateAgeDetails,
   compareJalali,
   diffJalaliDays,
@@ -66,19 +65,18 @@ export function ConverterView({
     const start = compareJalali(diffA, diffB) <= 0 ? diffA : diffB;
     const end = compareJalali(diffA, diffB) <= 0 ? diffB : diffA;
     const total = diffJalaliDays(start, end);
-    let fridays = 0;
-    const capped = Math.min(total, 3660);
-    for (let i = 0; i < capped; i += 1) {
-      if (getJalaliWeekday(addJalaliDays(start, i).jy, addJalaliDays(start, i).jm, addJalaliDays(start, i).jd) === 6) {
-        fridays += 1;
-      }
+    const weeks = Math.floor(total / 7);
+    const remainingDays = total % 7;
+    const startWeekday = getJalaliWeekday(start.jy, start.jm, start.jd);
+    let fridays = weeks;
+    for (let day = 0; day < remainingDays; day += 1) {
+      if ((startWeekday + day) % 7 === 6) fridays += 1;
     }
-    const approxFridays = total > 3660 ? Math.floor(total / 7) : fridays;
     return {
       total,
-      weeks: Math.floor(total / 7),
-      fridays: approxFridays,
-      workDays: Math.max(0, total - approxFridays),
+      weeks,
+      fridays,
+      workDays: Math.max(0, total - fridays),
     };
   }, [diffA, diffB]);
   const age = useMemo(() => calculateAgeDetails(birthDate, today), [birthDate, today]);
