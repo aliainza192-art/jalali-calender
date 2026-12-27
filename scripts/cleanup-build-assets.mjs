@@ -20,6 +20,7 @@ const swPath = join(dist, 'sw.js');
 const sw = await readFile(swPath, 'utf8');
 const marker = 'const CORE_ASSETS = [';
 if (!sw.includes(marker)) throw new Error('Service worker core asset list was not found');
-const injected = `const CORE_ASSETS = [\\n  ...${JSON.stringify(generatedAssets)},`;
+const injected = `const CORE_ASSETS = [
+  ...${JSON.stringify(generatedAssets)},`;
 await writeFile(swPath, sw.replace(marker, injected), 'utf8');
 console.log(`Removed source JPEGs from build and precached ${generatedAssets.length} app chunks.`);
