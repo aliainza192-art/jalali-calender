@@ -37,7 +37,8 @@ export function ConverterView({
   hijriOffset,
   onJumpToDate,
 }: ConverterViewProps) {
-  const today = useMemo(() => getTodayJalali(), []);
+  const todayKey = new Date().toDateString();
+  const today = useMemo(() => getTodayJalali(), [todayKey]);
   const [tool, setTool] = useState<ToolTab>('convert');
   const [copied, setCopied] = useState(false);
 
