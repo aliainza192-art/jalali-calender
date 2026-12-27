@@ -141,6 +141,7 @@ await write('res/layout/jalali_widget.xml', `
             android:textSize="21sp"
             android:textStyle="bold"
             android:fontFamily="sans-serif"
+            android:textLocale="fa"
             android:letterSpacing="0"
             android:textScaleX="1"
             android:textDirection="rtl"
@@ -175,6 +176,7 @@ await write('res/layout/jalali_widget.xml', `
         android:textSize="23sp"
         android:textStyle="bold"
         android:fontFamily="sans-serif"
+        android:textLocale="fa"
         android:includeFontPadding="false"
         android:shadowColor="#99000000"
         android:shadowDx="0"
@@ -255,7 +257,8 @@ if (!mainActivity.includes('WidgetSettingsPlugin')) {
 await write('res/xml/jalali_widget_info.xml', `
 <?xml version="1.0" encoding="utf-8"?>
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
-    android:description="@string/app_name"
+    android:label="@string/widget_name"
+    android:description="@string/widget_description"
     android:initialLayout="@layout/jalali_widget"
     android:minWidth="180dp"
     android:minHeight="64dp"
@@ -269,8 +272,22 @@ await write('res/xml/jalali_widget_info.xml', `
 const baseWidgetLayout = await readFile(join(app, 'res/layout/jalali_widget.xml'), 'utf8');
 await write('res/layout/jalali_widget_normal.xml', baseWidgetLayout.replaceAll('android:textStyle="bold"', 'android:textStyle="normal"'));
 await write('res/layout/jalali_widget_medium.xml', baseWidgetLayout.replaceAll('android:fontFamily="sans-serif"', 'android:fontFamily="sans-serif-medium"').replaceAll('android:textStyle="bold"', 'android:textStyle="normal"'));
+// Set a single canonical Persian app/widget label in Android resources.
+await write('res/values/strings.xml', `
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">تقویم شمسی</string>
+    <string name="widget_name">تقویم شمسی</string>
+    <string name="widget_description">ویجت تقویم شمسی</string>
+</resources>
+`);
 const manifestPath = join(app, 'AndroidManifest.xml');
 let manifest = await readFile(manifestPath, 'utf8');
+// Force the launcher label to use the normalized Persian resource string.
+manifest = manifest.replace(/<application([^>]*)>/, (match, attrs) => {
+  const cleaned = attrs.replace(/\s+android:label="[^"]*"/g, '');
+  return `<application${cleaned} android:label="@string/app_name">`;
+});
 if (!manifest.includes('ir.jalali.calendar.widget.JalaliWidgetProvider')) {
   const receiver = `
         <receiver
