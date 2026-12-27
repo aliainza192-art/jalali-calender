@@ -1,4 +1,4 @@
-const CACHE_NAME = 'jalali-calendar-v1';
+const CACHE_NAME = 'jalali-calendar-v2';
 const CORE_ASSETS = [
   '/',
   '/index.html',
@@ -7,10 +7,7 @@ const CORE_ASSETS = [
   '/pwa-192x192.png',
   '/pwa-512x512.png',
   '/apple-touch-icon.png',
-  '/wallpapers/damavand-dawn.jpg',
-  '/wallpapers/persian-arch.jpg',
-  '/wallpapers/botanical-mist.jpg',
-  '/wallpapers/silk-abstract.jpg'
+  '/wallpapers/optimized/damavand-dawn.webp',
 ];
 
 self.addEventListener('install', (event) => {
