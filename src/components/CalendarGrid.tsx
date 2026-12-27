@@ -43,7 +43,8 @@ export function CalendarGrid({
 }: CalendarGridProps) {
   const [pickerOpen, setPickerOpen] = useState(false);
   const touchStartX = useRef<number | null>(null);
-  const today = useMemo(() => getTodayJalali(), []);
+  const todayKey = new Date().toDateString();
+  const today = useMemo(() => getTodayJalali(), [todayKey]);
 
   const notesByDate = useMemo(() => {
     const map = new Map<string, number>();
