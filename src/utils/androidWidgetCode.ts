@@ -88,11 +88,7 @@ export function generateAndroidWidgetFiles(config: WidgetConfig) {
                 android:text="۲ دی ۱۴۰۵"
                 android:textColor="${primaryText}"
                 android:textSize="${dateSize}sp"
-                android:textStyle="${androidWeight}"${config.textShadow ? `
-                android:shadowColor="#AA000000"
-                android:shadowDx="0"
-                android:shadowDy="2"
-                android:shadowRadius="6"` : ''} />
+                android:textStyle="${androidWeight}" />
 
             <TextView
                 android:id="@+id/txt_weekday"
