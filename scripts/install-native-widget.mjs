@@ -45,12 +45,7 @@ class JalaliWidgetProvider : AppWidgetProvider() {
             val prefs = context.getSharedPreferences("jalali_widget_settings", Context.MODE_PRIVATE)
             val config = org.json.JSONObject(prefs.getString("config", "{}") ?: "{}")
             val fontSize = config.optInt("fontSize", 22).coerceIn(14, 34).toFloat()
-            val fontWeight = "normal"
-            val layoutId = when (fontWeight) {
-                "normal" -> R.layout.jalali_widget_normal
-                "medium" -> R.layout.jalali_widget_medium
-                else -> R.layout.jalali_widget
-            }
+            val layoutId = R.layout.jalali_widget
             val views = RemoteViews(context.packageName, layoutId)
             views.setTextViewTextSize(R.id.widget_date, android.util.TypedValue.COMPLEX_UNIT_SP, fontSize)
             views.setTextViewTextSize(R.id.widget_weekday, android.util.TypedValue.COMPLEX_UNIT_SP, (fontSize * 0.62f).coerceAtLeast(10f))
