@@ -141,14 +141,12 @@ await write('res/layout/jalali_widget.xml', `
             android:textSize="21sp"
             android:textStyle="bold"
             android:fontFamily="sans-serif"
+            android:letterSpacing="0"
+            android:textScaleX="1"
             android:textDirection="rtl"
             android:textAlignment="viewStart"
             android:gravity="start"
-            android:includeFontPadding="true"
-            android:shadowColor="#99000000"
-            android:shadowDx="0"
-            android:shadowDy="1"
-            android:shadowRadius="3" />
+            android:includeFontPadding="true" />
 
         <TextView
             android:id="@+id/widget_weekday"
@@ -159,14 +157,12 @@ await write('res/layout/jalali_widget.xml', `
             android:textColor="#FF54E2D0"
             android:textSize="13sp"
             android:fontFamily="sans-serif"
+            android:letterSpacing="0"
+            android:textScaleX="1"
             android:textDirection="rtl"
             android:textAlignment="viewStart"
             android:gravity="start"
-            android:includeFontPadding="true"
-            android:shadowColor="#99000000"
-            android:shadowDx="0"
-            android:shadowDy="1"
-            android:shadowRadius="3" />
+            android:includeFontPadding="true" />
     </LinearLayout>
 
     <TextClock
