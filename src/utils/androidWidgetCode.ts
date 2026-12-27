@@ -22,7 +22,7 @@ export function generateAndroidWidgetFiles(config: WidgetConfig) {
   const borderHex = toAndroidBorderHex(config.borderOpacity, isDarkText);
   const primaryText = isDarkText ? '#0F172A' : '#FFFFFF';
   const androidWeight = config.fontWeight === 'bold' ? 'bold' : 'normal';
-  const androidFontFamily = config.fontWeight === 'medium' ? 'sans-serif-medium' : 'sans-serif';
+  const androidFontFamily = config.fontWeight === 'medium' ? '@font/vazirmatn_regular' : '@font/vazirmatn_regular';
   const dateSize = config.fontSize;
   const secondaryText = isDarkText ? '#B30F172A' : '#CCFFFFFF';
   const accentHex =
