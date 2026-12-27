@@ -136,6 +136,7 @@ await write('res/layout/jalali_widget.xml', `
             android:textSize="21sp"
             android:textStyle="normal"
             android:fontFamily="sans-serif-medium"
+            android:textLocale="fa"
             android:fontFeatureSettings="kern"
             android:textDirection="rtl"
             android:textAlignment="viewStart"
@@ -152,6 +153,7 @@ await write('res/layout/jalali_widget.xml', `
             android:textSize="13sp"
             android:textStyle="normal"
             android:fontFamily="sans-serif-medium"
+            android:textLocale="fa"
             android:fontFeatureSettings="kern"
             android:textDirection="rtl"
             android:textAlignment="viewStart"
@@ -169,6 +171,7 @@ await write('res/layout/jalali_widget.xml', `
         android:textSize="23sp"
         android:textStyle="normal"
         android:fontFamily="sans-serif-medium"
+        android:textLocale="fa"
         android:includeFontPadding="false" />
 </LinearLayout>
 `);
@@ -277,12 +280,18 @@ manifest = manifest.replace(/<application([^>]*)>/, (match, attrs) => {
   const cleaned = attrs.replace(/\s+android:label="[^"]*"/g, '');
   return `<application${cleaned} android:label="@string/app_name">`;
 });
+// The launcher uses the activity label in preference to the application label.
+// Normalize it too, otherwise the long Capacitor title remains under the icon.
+manifest = manifest.replace(/<activity([^>]*)>/, (match, attrs) => {
+  const cleaned = attrs.replace(/\s+android:label="[^"]*"/g, '');
+  return '<activity' + cleaned + ' android:label="@string/app_name">';
+});
 if (!manifest.includes('ir.jalali.calendar.widget.JalaliWidgetProvider')) {
   const receiver = `
         <receiver
             android:name="ir.jalali.calendar.widget.JalaliWidgetProvider"
             android:exported="true"
-            android:label="تقویم شمسی شفاف">
+            android:label="@string/widget_name">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
                 <action android:name="android.intent.action.DATE_CHANGED" />
