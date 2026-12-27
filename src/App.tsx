@@ -50,7 +50,7 @@ const DEFAULT_WIDGET: WidgetConfig = {
   borderOpacity: 18,
   radius: 26,
   textColor: 'auto',
-  textShadow: true,
+  textShadow: false,
   showClock: true,
   showSeconds: false,
   showGregorian: true,
