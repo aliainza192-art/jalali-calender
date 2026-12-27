@@ -1,46 +1,78 @@
-name: Build Android APK
+name: Build Android APK and quality checks
 
 on:
   workflow_dispatch:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
 
 permissions:
   contents: read
+
+concurrency:
+  group: android-quality-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  build-android:
+  quality-and-build:
+    name: Code checks and Android build
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 24
+          cache: npm
+
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 21
+
       - name: Install dependencies
         run: npm install --legacy-peer-deps
-      - name: Build web app
-        run: npm run build
+
+      - name: TypeScript and web production checks
+        run: npm test
+
       - name: Generate Android project
         run: npx cap add android
+
       - name: Sync app into Android
         run: npx cap sync android
-      - name: Install native transparent calendar widget
+
+      - name: Install native calendar widget
         run: node scripts/install-native-widget.mjs
+
       - name: Install bundled Persian font
         run: |
           mkdir -p android/app/src/main/res/font
           curl -fL --retry 3 "https://fonts.gstatic.com/s/vazirmatn/v16/Dxx78j6PP2D_kU2muijPEe1n2vVbfJRklWgzOReZ72DF_QY.ttf" -o android/app/src/main/res/font/vazirmatn_regular.ttf
           test -s android/app/src/main/res/font/vazirmatn_regular.ttf
+
+      - name: Android Lint
+        working-directory: android
+        run: chmod +x gradlew && ./gradlew lintDebug
+
       - name: Build debug APK
         working-directory: android
-        run: chmod +x gradlew && ./gradlew assembleDebug
+        run: ./gradlew assembleDebug
+
+      - name: Upload Android Lint report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-lint-report
+          path: android/app/build/reports/lint-results-debug.html
+          if-no-files-found: ignore
+
       - name: Upload APK
+        if: success() && github.event_name != 'pull_request'
         uses: actions/upload-artifact@v4
         with:
           name: taghvim-shamsi-debug-apk
