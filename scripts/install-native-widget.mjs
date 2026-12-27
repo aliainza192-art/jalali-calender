@@ -17,6 +17,8 @@ import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProvider
 import android.content.Context
+import android.graphics.Color
+import android.view.View
 import android.content.Intent
 import android.widget.RemoteViews
 import java.util.Calendar
@@ -45,11 +47,33 @@ class JalaliWidgetProvider : AppWidgetProvider() {
             val prefs = context.getSharedPreferences("jalali_widget_settings", Context.MODE_PRIVATE)
             val config = org.json.JSONObject(prefs.getString("config", "{}") ?: "{}")
             val fontSize = config.optInt("fontSize", 22).coerceIn(14, 34).toFloat()
+            val showClock = config.optBoolean("showClock", true)
+            val showWeekdays = config.optBoolean("showWeekdays", true)
+            val showSeconds = config.optBoolean("showSeconds", false)
+            val usePersianDigits = config.optBoolean("usePersianDigits", true)
+            val textColor = when (config.optString("textColor", "auto")) {
+                "dark" -> Color.rgb(15, 23, 42)
+                else -> Color.WHITE
+            }
+            val accentColor = when (config.optString("accentColor", "teal")) {
+                "rose" -> Color.rgb(251, 113, 133)
+                "amber" -> Color.rgb(251, 191, 36)
+                "slate" -> Color.rgb(148, 163, 184)
+                else -> Color.rgb(45, 212, 191)
+            }
             val layoutId = R.layout.jalali_widget
             val views = RemoteViews(context.packageName, layoutId)
             views.setTextViewTextSize(R.id.widget_date, android.util.TypedValue.COMPLEX_UNIT_SP, fontSize)
             views.setTextViewTextSize(R.id.widget_weekday, android.util.TypedValue.COMPLEX_UNIT_SP, (fontSize * 0.62f).coerceAtLeast(10f))
             views.setTextViewTextSize(R.id.widget_clock, android.util.TypedValue.COMPLEX_UNIT_SP, fontSize * 1.18f)
+            views.setTextColor(R.id.widget_date, textColor)
+            views.setTextColor(R.id.widget_clock, textColor)
+            views.setTextColor(R.id.widget_weekday, accentColor)
+            views.setViewVisibility(R.id.widget_clock, if (showClock) View.VISIBLE else View.GONE)
+            views.setViewVisibility(R.id.widget_weekday, if (showWeekdays) View.VISIBLE else View.GONE)
+            val clockFormat = if (showSeconds) "HH:mm:ss" else "HH:mm"
+            views.setCharSequence(R.id.widget_clock, "setFormat12Hour", clockFormat)
+            views.setCharSequence(R.id.widget_clock, "setFormat24Hour", clockFormat)
             val now = Calendar.getInstance()
             val (year, month, day) = JalaliDate.fromGregorian(
                 now.get(Calendar.YEAR), now.get(Calendar.MONTH) + 1,
@@ -57,7 +81,7 @@ class JalaliWidgetProvider : AppWidgetProvider() {
             )
             val date = "$day \${JalaliDate.months[month - 1]} $year"
             val weekday = JalaliDate.weekdays[now.get(Calendar.DAY_OF_WEEK) - 1]
-            views.setTextViewText(R.id.widget_date, JalaliDate.fa(date))
+            views.setTextViewText(R.id.widget_date, JalaliDate.fa(date, usePersianDigits))
             views.setTextViewText(R.id.widget_weekday, weekday)
             val open = context.packageManager.getLaunchIntentForPackage(context.packageName)
             if (open != null) {
@@ -78,7 +102,8 @@ private object JalaliDate {
     val weekdays = listOf("یکشنبه", "دوشنبه", "سه‌شنبه", "چهارشنبه",
         "پنج‌شنبه", "جمعه", "شنبه")
 
-    fun fa(value: String): String {
+    fun fa(value: String, enabled: Boolean): String {
+        if (!enabled) return value
         val digits = "۰۱۲۳۴۵۶۷۸۹"
         return value.map { if (it in '0'..'9') digits[it - '0'] else it }.joinToString("")
     }
@@ -280,11 +305,10 @@ manifest = manifest.replace(/<application([^>]*)>/, (match, attrs) => {
   const cleaned = attrs.replace(/\s+android:label="[^"]*"/g, '');
   return `<application${cleaned} android:label="@string/app_name">`;
 });
-// The launcher uses the activity label in preference to the application label.
-// Normalize it too, otherwise the long Capacitor title remains under the icon.
+// The activity inherits the same launcher label from <application>.
 manifest = manifest.replace(/<activity([^>]*)>/, (match, attrs) => {
   const cleaned = attrs.replace(/\s+android:label="[^"]*"/g, '');
-  return '<activity' + cleaned + ' android:label="@string/app_name">';
+  return '<activity' + cleaned + '>';
 });
 if (!manifest.includes('ir.jalali.calendar.widget.JalaliWidgetProvider')) {
   const receiver = `
@@ -306,6 +330,11 @@ if (!manifest.includes('ir.jalali.calendar.widget.JalaliWidgetProvider')) {
 `;
   if (!manifest.includes('</application>')) throw new Error('AndroidManifest.xml has no application closing tag');
   manifest = manifest.replace('</application>', receiver + '\n    </application>');
-  await writeFile(manifestPath, manifest, 'utf8');
 }
+const permissions = manifest.match(/^\s*<uses-permission(?:-[\w-]+)?\b[^>]*\/\>\s*$/gm) || [];
+manifest = manifest.replace(/^\s*<uses-permission(?:-[\w-]+)?\b[^>]*\/\>\s*$/gm, '');
+const applicationIndex = manifest.indexOf('<application');
+if (applicationIndex < 0) throw new Error('AndroidManifest.xml has no application element');
+manifest = manifest.slice(0, applicationIndex) + permissions.join('\n') + '\n    ' + manifest.slice(applicationIndex);
+await writeFile(manifestPath, manifest, 'utf8');
 console.log('Native transparent Jalali home-screen widget installed.');
