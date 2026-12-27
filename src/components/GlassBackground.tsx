@@ -19,6 +19,7 @@ export function GlassBackground({ appearance }: GlassBackgroundProps) {
       />
       <img
         src={wallpaper.src}
+        decoding="async"
         alt=""
         aria-hidden="true"
         referrerPolicy="no-referrer"
