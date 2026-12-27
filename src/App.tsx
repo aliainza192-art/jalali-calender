@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import {
   CalendarDays,
   Layers,
@@ -27,11 +27,11 @@ import { useLiveClock } from './hooks/useLiveClock';
 import { GlassBackground } from './components/GlassBackground';
 import { CalendarGrid } from './components/CalendarGrid';
 import { DayDetailPanel } from './components/DayDetailPanel';
-import { OccasionsView } from './components/OccasionsView';
-import { ConverterView } from './components/ConverterView';
-import { WidgetStudioView } from './components/WidgetStudioView';
-import { AppearanceModal } from './components/AppearanceModal';
-import { CritiqueModal } from './components/CritiqueModal';
+const OccasionsView = lazy(() => import('./components/OccasionsView').then((m) => ({ default: m.OccasionsView })));
+const ConverterView = lazy(() => import('./components/ConverterView').then((m) => ({ default: m.ConverterView })));
+const WidgetStudioView = lazy(() => import('./components/WidgetStudioView').then((m) => ({ default: m.WidgetStudioView })));
+const AppearanceModal = lazy(() => import('./components/AppearanceModal').then((m) => ({ default: m.AppearanceModal })));
+const CritiqueModal = lazy(() => import('./components/CritiqueModal').then((m) => ({ default: m.CritiqueModal })));
 
 const DEFAULT_APPEARANCE: AppAppearance = {
   wallpaperId: 'damavand',
@@ -71,8 +71,11 @@ const NAV_ITEMS: { id: TabId; label: string; icon: typeof CalendarDays }[] = [
 ];
 
 export default function App() {
-  const today = useMemo(() => getTodayJalali(), []);
   const now = useLiveClock();
+  const today = useMemo(
+    () => getTodayJalali(),
+    [now.getFullYear(), now.getMonth(), now.getDate()]
+  );
 
   const [activeTab, setActiveTab] = useState<TabId>('calendar');
   const [viewYear, setViewYear] = useState(today.jy);
@@ -251,6 +254,7 @@ export default function App() {
 
       {/* Main Content */}
       <main className="flex-1 max-w-6xl w-full min-w-0 mx-auto px-3 sm:px-6 pt-5 sm:pt-7 pb-28 md:pb-12 space-y-5">
+        <Suspense fallback={<div className="py-8 text-center text-sm text-slate-600 dark:text-slate-300">در حال بارگذاری بخش...</div>}>
         {/* Quiet live ambient header strip on calendar view */}
         {activeTab === 'calendar' && (
           <div className="flex flex-wrap items-baseline justify-between gap-3 px-1">
@@ -338,6 +342,7 @@ export default function App() {
             onJumpToDate={handleJumpToDate}
           />
         )}
+        </Suspense>
       </main>
 
       {/* Mobile bottom tab bar (thumb-zone ergonomic Android navigation) */}
@@ -368,6 +373,7 @@ export default function App() {
         </div>
       </nav>
 
+      <Suspense fallback={null}>
       <AppearanceModal
         open={appearanceOpen}
         appearance={appearance}
@@ -378,8 +384,10 @@ export default function App() {
         onOpenCritique={() => setCritiqueOpen(true)}
         onReset={() => setAppearance(DEFAULT_APPEARANCE)}
       />
-
-      <CritiqueModal open={critiqueOpen} onClose={() => setCritiqueOpen(false)} />
+      </Suspense>
+      <Suspense fallback={null}>
+        <CritiqueModal open={critiqueOpen} onClose={() => setCritiqueOpen(false)} />
+      </Suspense>
     </div>
   );
 }
