@@ -1,6 +1,14 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('/fonts/vazirmatn_regular.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
 @layer base {
   :root {
     --font-sans: 'Vazirmatn', system-ui, -apple-system, sans-serif;
