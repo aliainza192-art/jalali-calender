@@ -53,7 +53,8 @@ export function DayDetailPanel({
   const [time, setTime] = useState('');
   const [color, setColor] = useState<UserNote['color']>('teal');
 
-  const today = useMemo(() => getTodayJalali(), []);
+  const todayKey = new Date().toDateString();
+  const today = useMemo(() => getTodayJalali(), [todayKey]);
   const isToday = isSameJalali(selectedDate, today);
 
   const g = useMemo(
