@@ -22,5 +22,10 @@ const marker = 'const CORE_ASSETS = [';
 if (!sw.includes(marker)) throw new Error('Service worker core asset list was not found');
 const injected = `const CORE_ASSETS = [
   ...${JSON.stringify(generatedAssets)},`;
-await writeFile(swPath, sw.replace(marker, injected), 'utf8');
+const buildId = process.env.GITHUB_SHA?.slice(0, 12) || Date.now().toString(36);
+const versionedSw = sw.replace(
+  /const CACHE_NAME = 'jalali-calendar-[^']+';/,
+  `const CACHE_NAME = 'jalali-calendar-${buildId}';`
+).replace(marker, injected);
+await writeFile(swPath, versionedSw, 'utf8');
 console.log(`Removed source JPEGs from build and precached ${generatedAssets.length} app chunks.`);
