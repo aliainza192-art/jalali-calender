@@ -36,6 +36,12 @@ jobs:
       - name: Install dependencies
         run: npm install --legacy-peer-deps
 
+      - name: Download offline Persian UI font
+        run: |
+          mkdir -p public/fonts
+          curl -fL --retry 3 "https://fonts.gstatic.com/s/vazirmatn/v16/Dxx78j6PP2D_kU2muijPEe1n2vVbfJRklWgzOReZ72DF_QY.ttf" -o public/fonts/vazirmatn_regular.ttf
+          test -s public/fonts/vazirmatn_regular.ttf
+
       - name: TypeScript and web production checks
         run: npm test
 
@@ -48,10 +54,10 @@ jobs:
       - name: Install native calendar widget
         run: node scripts/install-native-widget.mjs
 
-      - name: Install bundled Persian font
+      - name: Install bundled Persian font for native widget
         run: |
           mkdir -p android/app/src/main/res/font
-          curl -fL --retry 3 "https://fonts.gstatic.com/s/vazirmatn/v16/Dxx78j6PP2D_kU2muijPEe1n2vVbfJRklWgzOReZ72DF_QY.ttf" -o android/app/src/main/res/font/vazirmatn_regular.ttf
+          cp public/fonts/vazirmatn_regular.ttf android/app/src/main/res/font/vazirmatn_regular.ttf
           test -s android/app/src/main/res/font/vazirmatn_regular.ttf
 
       - name: Android Lint (report only; Gradle Lint may crash on generated Capacitor sources)
