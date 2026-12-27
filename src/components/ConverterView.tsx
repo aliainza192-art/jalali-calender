@@ -8,6 +8,7 @@ import {
   WEEKDAYS_FA,
   calculateAgeDetails,
   compareJalali,
+  countWeekdayOccurrences,
   diffJalaliDays,
   formatGregorianLabel,
   formatHijriLabel,
@@ -66,12 +67,7 @@ export function ConverterView({
     const end = compareJalali(diffA, diffB) <= 0 ? diffB : diffA;
     const total = diffJalaliDays(start, end);
     const weeks = Math.floor(total / 7);
-    const remainingDays = total % 7;
-    const startWeekday = getJalaliWeekday(start.jy, start.jm, start.jd);
-    let fridays = weeks;
-    for (let day = 0; day < remainingDays; day += 1) {
-      if ((startWeekday + day) % 7 === 6) fridays += 1;
-    }
+    const fridays = countWeekdayOccurrences(start, 6, total);
     return {
       total,
       weeks,
