@@ -41,7 +41,8 @@ export function OccasionsView({
   const [query, setQuery] = useState('');
   const [inspectYear, setInspectYear] = useState(year);
 
-  const today = useMemo(() => getTodayJalali(), []);
+  const todayKey = new Date().toDateString();
+  const today = useMemo(() => getTodayJalali(), [todayKey]);
   const nextHoliday = useMemo(() => getNextOfficialHoliday(today, hijriOffset), [today, hijriOffset]);
   const allOccasions = useMemo(
     () => getYearOccasions(inspectYear, hijriOffset),
